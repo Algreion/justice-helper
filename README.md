@@ -1,2 +1,45 @@
-# justice-helper
+# Justice helper
+
 Tells you whether to approve, reject or dismiss each case in the Monument of Justice, the Legends of Idleon minigame.
+
+**[Open the helper](https://algreion.github.io/justice-helper/)** (PC or phone)
+
+![The characters of the Monument of Justice lined up in court](og.png)
+
+## How to use it
+
+1. On case 1, set your starting counters, or enter your monument hours to fill them in.
+2. Pick who is in court, then their case. The gavel marks the best choice.
+3. Pick what you did in the game. If luck decides the result, also pick what you got.
+
+If a counter stops matching the game, correct it on the page. Joining midway works too: set the case number, your counters and any loans or deals.
+
+## Features
+
+- **Two goals:** as many chests as possible, or Little Timmy's ice cream achievement.
+- **Undo and history:** go back to any earlier case.
+- **Saving:** a refresh keeps your run. To keep it after closing the page, tick "Keep my run" in **Cases**. You can also export and import runs there.
+- **Offline and private:** everything is in `index.html`, so you can download it and open it without a connection. It sends nothing anywhere.
+
+### Keyboard
+
+| Key | Action |
+| --- | --- |
+| Letters | Search every case |
+| `1` `2` `3` | Approve, reject, dismiss |
+| `1` to `9` | Pick from a list |
+| `Enter` | First result, or the advised choice |
+| `Esc` | One step back |
+| `Ctrl` + `Z` | Undo |
+
+## How it decides
+
+The amounts in each case depend only on the case number, so the page can work them out. It then compares the choices using a strategy learned from simulated games. The advice is the best bet on average, so a single run can still go badly.
+
+## Credits
+
+Case data comes from the [Idleon wiki](https://idleon.wiki/wiki/The_Caverns/Glowshroom_Tunnels#Monument_Of_Justice). This is an unofficial fan project.
+
+The code is under the [MIT License](LICENSE). The game and its art belong to their creator.
+
+Congratulations on reading this far. Here's a cookie: 🍪
