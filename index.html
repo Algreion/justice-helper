@@ -42,6 +42,8 @@ header{grid-area:bar;display:flex;align-items:center;gap:8px}
 h1{font:400 38px/1 Pixel,monospace;margin:0 auto 0 0;color:var(--lit);text-shadow:var(--out);display:flex;align-items:center;gap:10px}h1 img{height:40px}
 h2{font:400 clamp(34px,4.4vw,50px)/1 Pixel,monospace;margin:0;text-shadow:0 3px 0 #7a4a1c}
 p{margin:0}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{display:none}
+input[type=checkbox]{appearance:none;border:2px solid var(--gold);background:var(--dark);cursor:pointer}input[type=checkbox]:checked{background:var(--lit);box-shadow:inset 0 0 0 4px var(--dark)}
 .b{min-height:44px;padding:0 14px;background:var(--wood2);box-shadow:inset 0 2px 0 #8a5528,inset 0 -4px 0 #2c170b,0 0 0 2px #1b0d05;white-space:nowrap}
 .b:hover:enabled:not([aria-pressed=true]){background:#6d4020}.b:active:enabled{box-shadow:inset 0 3px 0 #2c170b,0 0 0 2px #1b0d05}.b:disabled{color:#a98b68;cursor:default}
 #undo svg{position:relative;top:-2px;filter:drop-shadow(2px 2px 0 #1b0d05)}#undo{width:44px;padding:0;display:grid;place-items:center}
@@ -65,7 +67,7 @@ aside{grid-area:side;display:flex;flex-direction:column;gap:5px;overflow:hidden;
 .ask{margin:auto;display:grid;justify-items:center;text-align:center;gap:14px;max-width:32em}
 .ask>img{height:130px;filter:drop-shadow(0 7px 0 #0006)}
 .hours{display:grid;gap:6px;justify-items:center}.hours label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
-.hours input[type=number]{width:110px;height:44px;background:var(--dark);border:2px solid var(--gold);border-radius:0;padding:0 8px;font-size:24px}.hours input[type=checkbox]{flex:none;width:24px;height:24px;margin:0;accent-color:var(--gold)}
+.hours input[type=number]{width:110px;height:44px;background:var(--dark);border:2px solid var(--gold);border-radius:0;padding:0 8px;font-size:24px}.hours input[type=checkbox]{flex:none;width:24px;height:24px;margin:0}
 .phone{display:none}
 .note{padding:7px 12px;margin-bottom:12px;background:#7a4310;color:var(--ink)}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:10px}.top h2{font-size:36px}.box{flex:none;display:grid;place-items:end center}
@@ -98,12 +100,13 @@ footer{grid-area:dock;display:grid;gap:8px}
 #dock button{height:86px;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:end;gap:3px;font-size:18px;line-height:1;text-shadow:var(--out),1px 0 0 #1b0d05,0 1px 0 #1b0d05}
 #dock img{filter:drop-shadow(0 3px 0 #3b1d0a99)}
 #dock button:hover img{transform:translateY(-4px)}
+#dock .phone{display:none}
 #dock .on{background:#1b0d05b0;box-shadow:inset 0 0 0 2px var(--lit)}
 #dock .off img{filter:brightness(.4);opacity:.8}#dock .off{color:#d3b88f}
 .over{position:fixed;inset:0;background:#0b0502cc;display:grid;place-items:center;padding:16px;z-index:2}
 .over>div{background:#24130a;border:2px solid var(--gold);box-shadow:0 0 0 2px #1b0d05;padding:20px;width:min(540px,100%);max-height:94%;overflow:auto;display:flex;flex-direction:column;gap:14px}.over .b{flex:none}
 .over .body{flex:0 1 auto;overflow:auto;display:flex;flex-direction:column;gap:12px;margin:0 -4px;padding:4px}
-.set{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}.set input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--gold)}
+.set{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}.set input{flex:none;width:24px;height:24px;margin:0}
 .move{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:none}.move .b{padding:0 6px}
 #book>div{width:min(680px,100%);gap:10px;height:94%}
 #soon{display:flex;align-items:center;gap:12px;padding:6px 10px;background:#40240f}#soon img{flex:none}
@@ -125,34 +128,43 @@ footer{grid-area:dock;display:grid;gap:8px}
 .over dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}.over dt{color:var(--lit)}.over dd{margin:0}
 #dl{flex:0 1 auto;overflow:auto;display:grid;grid-template-columns:1fr 84px;gap:6px 12px;align-items:center}
 #dl input[type=number]{height:44px;width:100%;background:var(--dark);border:2px solid var(--gold);border-radius:0;padding:0 8px}
-#dl input[type=checkbox]{width:26px;height:26px;margin:9px 0;accent-color:var(--gold)}
-@media(max-width:980px){#dock{grid-template-columns:repeat(9,1fr)}#dock button{height:70px}}
+#dl input[type=checkbox]{width:26px;height:26px;margin:9px 0}
+@media(max-width:980px){#dock{grid-template-columns:repeat(9,1fr)}.case{grid-template-columns:minmax(0,1fr) 126px}.act{grid-template-columns:50px 150px minmax(0,1fr) auto;gap:4px 8px}.act .word{width:150px}.gavel{width:48px}h1{white-space:nowrap;font-size:30px}h1 img{height:32px}header .b{padding:0 11px}#dock button{height:70px}}
 @media(hover:none){kbd,.keys{display:none!important}.list:not(.sp) button{grid-template-columns:1fr}.list:not(.sp) small{grid-column:1}}
-@media(max-width:760px){
-#app{grid-template:"bar" auto "side" auto "stage" minmax(0,1fr) "dock" auto/minmax(0,1fr);gap:8px;padding:8px 10px}
-h1,.goal i,.wide,.desk,#new{display:none}.phone{display:revert}header{gap:8px}header .b:not(#undo){padding:0 12px;font-size:22px}header .goal{margin-right:auto}.goal .b{text-transform:capitalize}
-aside{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding:0;background:none;border:0;box-shadow:none}
-.c{grid-template-columns:1fr;justify-items:center;gap:0;padding:5px 0 2px;height:auto;border-width:2px}.c span{display:none}.c img{height:18px}
-.c input{text-align:center;font-size:26px;height:28px}
-#deals{grid-column:1/-1;flex-direction:row;gap:4px;margin:0;white-space:nowrap;scrollbar-width:none}#deals b{display:none}#check{grid-column:1/-1;margin:0;padding:4px 8px}
-#court{padding:12px}.ask{gap:10px}.ask .b{margin-top:2px}.ask>img{height:84px}
-.list{grid-template-columns:1fr 1fr;gap:7px}.list.sp{grid-template-columns:1fr}.list button{padding:8px}.list b{font-size:22px}.list:not(.sp) button{min-height:44px;align-content:center}.list small{-webkit-line-clamp:1;line-clamp:1}
-.top{margin-bottom:10px}
-.case{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;align-content:start;gap:10px}
-.case h2{grid-column:1;text-align:left;justify-self:start;align-self:center}.who{grid-row:1;height:62px;padding:0 6px 6px}
-.case blockquote{text-align:left;justify-self:start;font-size:21px;min-height:0}.acts{grid-column:1/-1;gap:5px}
-.act{grid-template-columns:44px 142px minmax(0,1fr) auto;min-height:48px;padding:3px 6px 3px 4px;gap:8px}.act .word{width:146px}.gavel{width:42px}.yes span{font-size:21px}
-
-#dock{display:flex;overflow-x:auto;gap:0;margin:0 -10px;padding:0 6px;scrollbar-width:none}#dock::-webkit-scrollbar{display:none}#dock button{flex:0 0 70px;height:70px;font-size:18px}}
-@media(min-width:761px) and (max-height:820px){
+@media(min-width:761px) and (min-height:481px) and (max-height:820px){
 #app{gap:8px;padding:8px 16px 8px}.c{height:35px}.c input{height:31px;font-size:26px}.c img{height:23px}aside{padding:7px;gap:4px}
 #court{padding:10px 16px}.ask{gap:9px}.ask>img{height:62px}.hours{grid-auto-flow:column;gap:6px 26px}.hours label{white-space:nowrap}.case{gap:6px 22px}.case h2{font-size:38px}.case blockquote{font-size:22px;min-height:2.2em}.acts{gap:3px}.act{min-height:46px;padding-block:2px}.end .b{min-height:38px}
 #q{height:40px}#dock button{height:76px}}
-@media(max-width:760px) and (max-height:720px){.list:not(.sp) small{display:none}.list:not(.sp) button{padding:5px 8px;min-height:42px}.list{gap:5px}.list b{font-size:20px}.top h2{font-size:30px}.top{margin-bottom:7px}.act{min-height:44px}.ask>img{display:none}.ask .hours{gap:2px}}
-@media(max-width:760px){#log button{grid-template-columns:38px 30px minmax(0,1fr) 26px;gap:0 8px;padding:4px}.over>div{padding:14px}.move .b{font-size:20px}.sub{grid-column:1/-1;max-width:none}.sub .word{width:130px}.sub p{font-size:22px}
+@media(max-width:760px),(max-height:480px){
+/* Phones show one step at a time: who (the characters fill the screen), then their cases, then the answer. */
+#app{height:100dvh;grid-template:"bar" auto "side" auto "find" auto "stage" auto "dock" minmax(0,1fr)/minmax(0,1fr);gap:7px;padding:7px 8px}
+#app.seek{grid-template:"bar" auto "side" auto "find" auto "stage" minmax(0,1fr)/minmax(0,1fr)}
+#app.in{grid-template:"bar" auto "side" auto "stage" minmax(0,1fr)/minmax(0,1fr)}
+footer{display:contents}.find{grid-area:find}.in .find,.in #dock,.seek #dock{display:none}
+h1,.goal i,.wide,.desk,#new{display:none}.phone{display:revert}
+header{gap:7px}header .b{min-height:40px}header .b:not(#undo){padding:0 11px;font-size:21px}header .goal{margin-right:auto}.goal .b{text-transform:capitalize}#undo{height:40px}
+aside{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:0;background:none;border:0;box-shadow:none}
+.c{grid-template-columns:1fr;justify-items:center;gap:0;padding:3px 0 1px;height:44px}.c span{display:none}.c img{height:15px}.c input{text-align:center;font-size:24px;height:22px}
+#deals{grid-column:1/-1;flex-direction:row;gap:4px;margin:0;white-space:nowrap;scrollbar-width:none;font-size:18px}#deals b{display:none}#deals span{padding:3px 8px}#check{grid-column:1/-1;margin:0;padding:4px 8px}
+#q{height:40px;font-size:21px}#court{padding:9px 10px}.note{padding:5px 9px;margin-bottom:8px;font-size:19px}
+.ask{margin:0;max-width:none;display:flex;align-items:center;justify-content:space-between;gap:12px}.ask>img{display:none}.ask h2{font-size:28px;white-space:nowrap}
+.ask.first{display:grid;justify-items:start;text-align:left;gap:5px;font-size:19px}.ask .hours{display:flex;flex-wrap:wrap;gap:4px 16px}.hours label{gap:8px;min-height:36px}.hours input[type=number]{width:78px;height:36px;font-size:22px}
+#dock{grid-area:dock;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,minmax(50px,96px));gap:3px;align-content:space-evenly}
+#dock button{grid-template-rows:minmax(0,1fr) auto;height:auto;font-size:17px;gap:2px;padding:0 0 4px;background:#1b0d0580}#dock button.off{background:#1b0d0540}#dock [data-who]>img{max-height:100%;object-fit:contain;object-position:bottom}#dock .b.phone{grid-column:span 3;background:var(--wood2);align-items:center;justify-content:center;font-size:20px;display:flex;margin:4px 2px}
+.top{gap:10px;margin-bottom:9px}.top h2{font-size:30px}.top .soft{font-size:18px;line-height:1;display:block;margin-top:3px}.top .b{margin-left:auto;flex:none}
+.list{grid-template-columns:1fr 1fr;gap:7px}.list.sp{grid-template-columns:1fr}.list button{padding:6px 8px}.list b{font-size:21px}.list:not(.sp) button{min-height:48px;padding-block:4px;align-content:center}.list small{-webkit-line-clamp:1;line-clamp:1}
+.case{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr auto;gap:8px}
+.case h2{grid-column:1;text-align:left;justify-self:start;align-self:center;font-size:30px}.who{grid-row:1;height:54px;padding:0 6px 4px}
+.case blockquote{text-align:left;justify-self:start;font-size:20px;min-height:0}
+.acts,.sub{grid-column:1/-1;align-self:end;max-width:none;gap:7px}
+.act{grid-template-columns:36px 122px minmax(0,1fr);min-height:54px;padding:3px 8px 3px 5px;gap:8px;line-height:1.02;background:var(--wood);box-shadow:inset 0 2px 0 #6b4122,inset 0 -3px 0 #21110a}.act.yes{background:#5b3512;box-shadow:inset 0 0 0 3px var(--gold)}.act:disabled{background:none;box-shadow:inset 0 0 0 2px #3a2113}.act .word{width:126px}.act:not(.yes):enabled .word{opacity:.9}.gavel{width:36px}.act span,.yes span{font-size:20px}
+.sub{grid-template-columns:1fr 1fr}.sub p{grid-column:1/-1;font-size:22px;margin:0}.sub .word{width:126px}.sub .b{min-height:52px;white-space:normal;line-height:1}
+#log button{grid-template-columns:38px 30px minmax(0,1fr) 26px;gap:0 8px;padding:4px}.over{padding:10px}.over>div{padding:14px}.move .b{font-size:20px}
 .fin{gap:10px}.fin .haul img{width:74px}.fin .haul strong{font-size:72px}.fin .haul span{font-size:24px}.sums{grid-template-columns:1fr;gap:3px;justify-items:center}.sums div{justify-content:center}}
-@media(max-width:340px){.gavel{display:none}.act{grid-template-columns:118px minmax(0,1fr)}.act .word{grid-column:1;width:118px}.act span,.yes span{font-size:18px}.case blockquote{font-size:19px;line-height:1.05}.case h2{font-size:28px}.top h2{font-size:26px}.list b{font-size:18px}header{gap:5px}header .b:not(#undo){padding:0 7px;font-size:19px}.ask{font-size:19px}}
-@media(max-width:760px) and (max-height:600px){#app{gap:6px;padding:6px 8px}.ask>img{display:none}#dock button{height:60px;flex-basis:64px}.c img{height:15px}.c input{height:24px;font-size:23px}#court{padding:9px}.case{gap:7px}.case .who{height:56px}}
+@media(min-width:600px) and (max-height:480px){#app{grid-template:"bar side" auto "find stage" auto "dock dock" minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr)}#app.seek{grid-template:"bar side" auto "find find" auto "stage stage" minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr)}#app.in{grid-template:"bar side" auto "stage stage" minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr)}
+#dock{grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(2,minmax(50px,90px))}#dock .b.phone{grid-column:auto;white-space:normal;font-size:16px;line-height:1;padding:0 4px}.list{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.acts{grid-template-columns:repeat(3,1fr)}.act{grid-template-columns:auto minmax(0,1fr);gap:2px 6px}.act .word{grid-column:2;width:112px}.act span{grid-column:1/-1}.sub{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:599px) and (max-height:620px){.list{gap:5px}.list:not(.sp) button{min-height:44px}.list b{font-size:20px}.list small{font-size:17px}.top{margin-bottom:6px}.top h2{font-size:27px}.top .soft{font-size:17px}#court{padding:7px 8px}}
+@media(max-width:340px){header{gap:4px}.goal{gap:1px}header .b:not(#undo){padding:0 7px;font-size:18px}#undo{width:38px}#dock button{font-size:14px}.act{grid-template-columns:24px 104px minmax(0,1fr);gap:6px}.act .word{width:106px}.gavel{width:26px}.act span,.yes span,.case blockquote,.ask.first{font-size:18px}.list b{font-size:19px}.list small{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -179,7 +191,7 @@ aside{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding:0;backgro
 <button class="b phone" id="new2">New run</button>
 <p>Pick who is in court, then their case. The gavel marks the best choice.</p>
 <p>Then pick what you did. If luck decides, it asks what you got.</p>
-<dl class="keys"><dt>Letters</dt><dd>search every case</dd><dt>1, 2, 3</dt><dd>approve, reject, dismiss</dd><dt>1 to 9</dt><dd>in a list, pick that number</dd><dt>Enter</dt><dd>first result, or the advised choice</dd><dt>Esc</dt><dd>back</dd><dt>Ctrl + Z</dt><dd>undo</dd></dl>
+<dl class="keys"><dt>Letters</dt><dd>search every case</dd><dt>1, 2, 3</dt><dd>approve, reject, dismiss</dd><dt>1 to 9</dt><dd>in a list, pick that number</dd><dt>Enter</dt><dd>first result, or the advised choice</dd><dt>Esc</dt><dd>one step back, up to the start</dd><dt>Ctrl + Z</dt><dd>undo</dd></dl>
 </div>
 <button class="b" id="close">Close</button>
 </div></div>
@@ -1379,7 +1391,7 @@ const starts=()=>{const o={...START};try{const d=JSON.parse(localStorage.getItem
 // Starting counters by hours in the monument (wiki unlocks, amounts as in Idleon Toolbox). Coins also need to know about one schematic.
 const byHours=(h,ci)=>{const at=n=>h>=n?1:0;return {mental:1+at(80)+at(2000)+2*at(24000),dismissals:at(300)+at(2000)+2*at(24000),popularity:at(5000)?10:3,coins:Math.round((5+(ci?Math.log2(Math.max(h,1)):0))*(1+.5*at(750)+1.5*at(10000)))}};
 const HKEY='justice-helper-hours';let mine={h:'',ci:false};try{const d=JSON.parse(localStorage.getItem(HKEY));if(d)mine={h:Number.isFinite(d.h)?d.h:'',ci:!!d.ci}}catch(e){}
-const hoursHTML=()=>`<div class="hours"><label>Or enter your monument hours <input id="hrs" type="number" inputmode="numeric" min="0" value="${mine.h}"></label><label><input id="ci" type="checkbox" ${mine.ci?'checked':''}> I have the Compound Interest schematic</label></div>`;
+const hoursHTML=()=>`<div class="hours"><label><span class="desk">Or enter your monument hours</span><span class="phone">Monument hours</span> <input id="hrs" type="number" inputmode="numeric" min="0" value="${mine.h}"></label><label><input id="ci" type="checkbox" ${mine.ci?'checked':''}> <span class="desk">I have the Compound Interest schematic</span><span class="phone">Compound Interest</span></label></div>`;
 function useHours(){
   const h=parseFloat($('#hrs').value);mine={h:h>=0?h:'',ci:$('#ci').checked};
   try{localStorage.setItem(HKEY,JSON.stringify(mine))}catch(e){}
@@ -1420,7 +1432,7 @@ const save=()=>{for(const f of keep?[()=>sessionStorage,()=>localStorage]:[()=>s
 const step=n=>{past.push(u);u={...u,...n};$('#q').value='';render()};
 
 const sprite=(i,size,cls='')=>{const [w,h]=SIZE[i],k=size/Math.sqrt(w*h);return `<img ${cls&&`class="${cls}"`} src="${IMG['npc'+i]}" alt="" width="${Math.round(w*k)}" height="${Math.round(h*k)}">`};
-const small=matchMedia('(max-width:760px)');
+const small=matchMedia('(max-width:760px),(max-height:480px)');
 const effect=o=>Object.entries(o.effect||{}).filter(([k,v])=>v&&NAMES[k]).map(([k,v])=>(v>0?'+':'−')+Math.abs(v)+' '+NAMES[k][Math.abs(v)===1?0:1]).join(', ')||o.note||'no change';
 const view=()=>u.id&&J.view(u.s,u.id);
 const over=()=>u.s.over||!!(u.id&&view().over);
@@ -1455,6 +1467,11 @@ function go(who,id){
 }
 const choose=i=>go(i,CH[i].cases.length===1?CH[i].cases[0]:null);
 const pick=id=>go(OF[id],id);
+// One step back: from a case to the character's cases (if there are several), and from there to the start.
+function up(){
+  const five=u.s.case_no%5===0&&(u.who===HARB||u.who===8);note='';
+  step(!u.id?{who:null}:five?{who:HARB,id:null}:CH[u.who].cases.length>1?{id:null}:{who:null,id:null});
+}
 const history=()=>{const l=[];for(let e=u.log;e;e=e.prev)l.push(e);return l};   // newest first
 const change=e=>FIVE.map((k,i)=>[k,e.to[i]-Math.round(e.s[k])]);
 function back(e){
@@ -1521,10 +1538,10 @@ function stage(){
   }
   if(u.who!==null){
     const h=u.s.case_no%5===0&&u.who===HARB, ids=h?[...CH[HARB].cases,...CH[8].cases]:CH[u.who].cases;
-    return `<div class="top"><div class="box">${sprite(u.who,small.matches?38:42)}</div><div><h2>${esc(CH[u.who].name)}</h2>${h?'<span class="soft">Every 5th case is the Harbinger or the Gratefulbinger</span>':''}</div></div>`+listHTML(ids);
+    return `<div class="top"><div class="box">${sprite(u.who,small.matches?38:42)}</div><div><h2>${esc(CH[u.who].name)}</h2>${h?'<span class="soft">Every 5th case is the Harbinger or the Gratefulbinger</span>':''}</div><button class="b phone" data-home>Back</button></div>`+listHTML(ids);
   }
   const first=u.s.case_no===1&&!u.last;
-  return `<div class="ask"><img src="${IMG.icon}" alt=""><h2>${first?'All rise!':'Case '+u.s.case_no}</h2><p>${first?'Make the counters match your game, then pick who walks into court. They’re remembered for next time.':'Who walks into court?'}</p>${first?hoursHTML():''}<button class="b" data-deals>Loans and deals</button></div>`;
+  return `<div class="ask${first?' first':''}"><img src="${IMG.icon}" alt=""><h2>${first?'All rise!':'Case '+u.s.case_no}</h2><p>${first?'<span class="desk">Make the counters match your game, then pick who walks into court. They’re remembered for next time.</span><span class="phone">Make the numbers above match your game, or enter your hours. Then pick who’s in court.</span>':'Who walks into court?'}</p>${first?hoursHTML():''}<button class="b desk" data-deals>Loans and deals</button></div>`;
 }
 const n1=(n,w)=>n+' '+w+(n===1?'':'s');
 const DEAL={promise:()=>'Promised to approve this one',scriploan:n=>`Scripticus owes you for ${n1(n,'coin')}`,poppyloan:n=>`Poppy’s loan: ${n1(n,'coin')}`,beanloan:n=>`Bean has ${n1(n,'coin')} of yours`,
@@ -1542,13 +1559,13 @@ function render(){
   counters();
   const on=J.active(u.s);$('#deals').innerHTML=(on.length?'<b>Remembering</b>':'')+on.map(x=>`<span>${esc(DEAL[x.id]?DEAL[x.id](Math.round(x.left)):x.label+(x.left!=null?': '+x.left:''))}</span>`).join('');
   $('#stage').innerHTML=(note?`<p class="note">${esc(note)}</p>`:'')+stage();
-  if(small.matches){const on=$('#dock .on');if(on){const d=$('#dock'),x=on.offsetLeft-d.offsetLeft;if(x<d.scrollLeft||x+70>d.scrollLeft+d.clientWidth)d.scrollLeft=x-d.clientWidth/2+35}}
+  $('#app').className=$('#q').value.trim()&&!over()?'seek':over()||u.who!==null?'in':'';   // which step a phone shows
   $('#undo').disabled=!past.length;$('#undo').title=past.length?'Undo'+(u.last?' ('+u.last+')':''):'Nothing to undo';
   const w=$('#warn'),h=harbinger(),c=(u.id?view().arrived:u.s).coins;w.hidden=over();
   w.innerHTML=`<b>${h.left}</b><b>${h.min}–${h.max}<img src="${IMG.coins}" alt=""></b>`;w.className=(c<h.max?'short ':'')+(h.max>99?'long':'');w.title=soon(h);
   for(const g of['chests','timmy'])$('#g-'+g).setAttribute('aria-pressed',goal===g);
   const now=new Set(J.possible(u.s).filter(x=>x.p>0).map(x=>OF[x.id]));
-  document.querySelectorAll('#dock button').forEach(b=>{const i=+b.dataset.who;b.className=(u.who===i?'on ':'')+(now.has(i)||u.id?'':'off')});
+  document.querySelectorAll('#dock [data-who]').forEach(b=>{const i=+b.dataset.who;b.className=(u.who===i?'on ':'')+(now.has(i)||u.id?'':'off')});
   // a quiet reminder every 25 cases, gone again at the next case
   const k=$('#check'),t=u.s.case_no%CHECK===0&&!over()?`Case ${u.s.case_no}: do these numbers still match the game?`:'';k.hidden=!t;if(k.textContent!==t)k.textContent=t;
   save();
@@ -1564,8 +1581,10 @@ function twice(b,f){
 
 $('#side').innerHTML=COUNT.map(([k,c,l,i])=>`<label class="c ${c}"><img src="${IMG[i]}" alt=""><input id="n-${k}" type="number" inputmode="numeric" aria-label="${l}"><span>${l}</span></label>`).join('')+'<button id="deals" aria-label="Loans and deals"></button><p id="check" role="status" hidden></p>';
 const fit=()=>{$('#q').placeholder=small.matches?'Search words':'Search any words from the case';$('#dock').innerHTML=dockHTML()};
-const dockHTML=()=>ORDER.map(i=>`<button data-who="${i}" title="${esc(CH[i].name)}">${sprite(i,small.matches?(innerHeight<600?31:38):42)}<span>${SHORT[i]}</span>${i===HARB?'<div id="warn"></div>':''}</button>`).join('');
+const dockSize=()=>innerHeight>740?50:innerHeight>620?42:innerHeight>480?36:30;
+const dockHTML=()=>ORDER.map(i=>`<button data-who="${i}" title="${esc(CH[i].name)}">${sprite(i,small.matches?dockSize():42)}<span>${SHORT[i]}</span>${i===HARB?'<div id="warn"></div>':''}</button>`).join('')+'<button class="b phone" data-deals>Loans and deals</button>';
 fit();small.onchange=()=>{fit();render()};
+{let was=dockSize();addEventListener('resize',()=>{if(small.matches&&dockSize()!==was){was=dockSize();fit();render()}})}
 // Typing a counter redraws the page. If that was ended by pressing a button, wait until the press is over, or the button would vanish under it.
 let held=false, due=false;
 const later=()=>setTimeout(()=>{if(held)due=true;else render()});
@@ -1581,10 +1600,10 @@ COUNT.forEach(([k],n)=>{const e=$('#n-'+k);
 // The page can change under the pointer after a click, so the second half of a double click must not press what came next.
 let press={t:-1e3,x:0,y:0};
 const again=e=>{if(!e.detail)return false;const l=press;press={t:e.timeStamp,x:e.clientX,y:e.clientY};return press.t-l.t<400&&Math.hypot(press.x-l.x,press.y-l.y)<10};
-$('#dock').onclick=e=>{const b=e.target.closest('button');if(b&&!again(e))choose(+b.dataset.who)};
+$('#dock').onclick=e=>{const b=e.target.closest('button');if(!b||again(e))return;if('deals'in b.dataset)deals();else choose(+b.dataset.who)};
 $('#stage').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(again(e))return;
-  if(d.pick)pick(d.pick);else if(d.luck)keys[d.luck]();else if('unask'in d)unask();else if('fresh'in d)restart();else if('alive'in d)undo();else if('copy'in d)copyEnd(b);else if(d.act)choice(d.act);else if('deals'in d)deals();else if('back'in d){note='';step({id:null})}};
+  if(d.pick)pick(d.pick);else if(d.luck)keys[d.luck]();else if('unask'in d)unask();else if('fresh'in d)restart();else if('alive'in d)undo();else if('copy'in d)copyEnd(b);else if(d.act)choice(d.act);else if('deals'in d)deals();else if('back'in d)up();else if('home'in d){note='';step({who:null,id:null})}};
 $('#stage').oninput=e=>{if(e.target.id==='hrs'||e.target.id==='ci')useHours()};
 $('#stage').onkeydown=e=>{if(e.target.id==='hrs')e.stopPropagation()};
 $('#undo').onclick=undo;
@@ -1641,7 +1660,7 @@ addEventListener('keydown',e=>{
   for(const m of['#more','#book','#deal'])if(!$(m).hidden){if(e.key==='Escape')$(m).hidden=true;return}
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!(inQ&&q.value)){e.preventDefault();undo();return}
   if(e.altKey||e.ctrlKey||e.metaKey)return;
-  if(e.key==='Escape'){if(q.value){q.value='';render()}else if(asking)unask();else if(u.id)step({id:null});return}
+  if(e.key==='Escape'){if(q.value){q.value='';render()}else if(asking)unask();else if(u.who!==null&&!u.s.over)up();return}
   if(e.key==='Enter'){if(document.activeElement.closest('header button,#stage button'))return;e.preventDefault();if(e.repeat)return;if(shown.length)pick(shown[0]);else if(u.id&&!asking)choice(J.advise(u.s,u.id,goal).action);return}
   if(/^[1-9]$/.test(e.key)){if(e.repeat){e.preventDefault();return}const n=e.key-1;if(shown[n]||keys[n]){e.preventDefault();shown[n]?pick(shown[n]):keys[n]()}return}
   if(!inQ&&/^[a-z]$/i.test(e.key))q.focus();
