@@ -19,7 +19,7 @@ If a counter stops matching the game, correct it on the page. Joining midway wor
 - **Two goals:** as many chests as possible, or Little Timmy's ice cream achievement.
 - **Undo and history:** go back to any earlier case.
 - **Saving:** a refresh keeps your run. To keep it after closing the page, tick "Keep my run" in **Cases**. You can also export and import runs there.
-- **Offline and private:** everything is in `index.html`, so you can download it and open it without a connection. It sends nothing anywhere.
+- **Offline:** everything is in `index.html`, so you can download it and open it without a connection.
 
 ### Keyboard
 
