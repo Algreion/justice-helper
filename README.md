@@ -1,8 +1,8 @@
-# Justice helper
+# Idleon Justice Solver
 
 Tells you whether to approve, reject or dismiss each case in the Monument of Justice, the Legends of Idleon minigame.
 
-**[Open the helper](https://algreion.github.io/justice-helper/)** (PC or phone)
+**[Open the solver](https://algreion.github.io/justice-helper/)** (PC or phone)
 
 ![The characters of the Monument of Justice lined up in court](og.png)
 
