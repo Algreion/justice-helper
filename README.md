@@ -34,7 +34,9 @@ If a counter stops matching the game, correct it on the page. Joining midway wor
 
 ## How it decides
 
-The amounts in each case depend only on the case number, so the page can work them out. It then compares the choices using a strategy learned from simulated games. The advice is the best bet on average, so a single run can still go badly.
+The amounts in each case depend only on the case number, so the page can work them out. For each choice, it calculates where you would end up, averages over luck where needed, and picks the choice with the best expected result. The advice is the best bet on average, so a single run can still go badly.
+
+Judging how good a position is takes a small neural network, trained with reinforcement learning (TD(λ)) on simulated games. It started out knowing nothing and improved by simulating thousands of games. There are two networks, one for chests and one for Timmy's ice cream achievement, with around 10k parameters each. Since they're so small, they can run just fine in the browser.
 
 ## Credits
 
