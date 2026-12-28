@@ -25,9 +25,9 @@ If a counter stops matching the game, correct it on the page. Joining midway wor
 
 | Key | Action |
 | --- | --- |
-| Letters | Search every case |
+| Letters and numbers | Search every case |
 | `1` `2` `3` | Approve, reject, dismiss |
-| `1` to `9` | Pick from a list |
+| `1` to `9` | Pick from a character's cases, or what luck gave you |
 | `Enter` | First result, or the advised choice |
 | `Esc` | One step back |
 | `Ctrl` + `Z` | Undo |

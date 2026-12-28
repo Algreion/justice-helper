@@ -184,7 +184,7 @@ aside{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:0;backgro
 <aside id="side" aria-label="Counters"></aside>
 <main id="court"><div id="stage" aria-live="polite"></div></main>
 <footer>
-<div class="find"><input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Search any words from the case" aria-label="Search cases"></div>
+<div class="find"><input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Search any words or numbers from the case" aria-label="Search cases"></div>
 <div id="dock" role="group" aria-label="Characters"></div>
 </footer>
 </div>
@@ -194,7 +194,7 @@ aside{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:0;backgro
 <button class="b phone" id="new2">New run</button>
 <p>Pick who is in court, then their case. The gavel marks the best choice.</p>
 <p>Then pick what you did. If luck decides, it asks what you got.</p>
-<dl class="keys"><dt>Letters</dt><dd>search every case</dd><dt>1, 2, 3</dt><dd>approve, reject, dismiss</dd><dt>1 to 9</dt><dd>in a list, pick that number</dd><dt>Enter</dt><dd>first result, or the advised choice</dd><dt>Esc</dt><dd>one step back, up to the start</dd><dt>Ctrl + Z</dt><dd>undo</dd></dl>
+<dl class="keys"><dt>Type</dt><dd>search cases by words or numbers</dd><dt>1, 2, 3</dt><dd>approve, reject, dismiss</dd><dt>1 to 9</dt><dd>pick from a character’s cases</dd><dt>Enter</dt><dd>first result, or the advised choice</dd><dt>Esc</dt><dd>one step back, up to the start</dd><dt>Ctrl + Z</dt><dd>undo</dd></dl>
 <p class="by">Made by <a class="gh" href="https://algreion.github.io/" target="_blank" rel="noopener">Algreion</a><a class="gh" href="https://github.com/Algreion/justice-helper" target="_blank" rel="noopener" aria-label="Code on GitHub" title="See the code on GitHub"><svg viewBox="0 0 16 16" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></p>
 </div>
 <button class="b" id="close">Close</button>
@@ -1437,7 +1437,8 @@ let keep=false;try{keep=localStorage.getItem(KEEP)==='1'}catch(e){}
 const stored=f=>{try{return readRun(JSON.parse(f().getItem(RUN)))}catch(e){return null}};
 {const d=stored(()=>sessionStorage)||(keep?stored(()=>localStorage):null);if(d)({u,past,goal}=d)}
 const save=()=>{for(const f of keep?[()=>sessionStorage,()=>localStorage]:[()=>sessionStorage])try{f().setItem(RUN,pack(300))}catch(e){}};
-const step=n=>{past.push(u);u={...u,...n};$('#q').value='';render()};
+const clearQ=()=>{$('#q').value='';$('#q').blur()};
+const step=n=>{past.push(u);u={...u,...n};clearQ();render()};
 
 const sprite=(i,size,cls='')=>{const [w,h]=SIZE[i],k=size/Math.sqrt(w*h);return `<img ${cls&&`class="${cls}"`} src="${IMG['npc'+i]}" alt="" width="${Math.round(w*k)}" height="${Math.round(h*k)}">`};
 const small=matchMedia('(max-width:760px),(max-height:480px)');
@@ -1481,7 +1482,7 @@ function go(who,id){
   if(u.s.over)return;
   if(who===u.who&&id===u.id&&!$('#q').value){if(asking)unask();return}
   note=u.id&&who!==u.who&&!view().over?`${CH[OF[u.id]].name} wasn’t counted, because you didn’t pick an answer. Undo goes back to it.`:'';
-  asking=null;past.push(u);u={...u,who,id};$('#q').value='';render();$('#court').scrollTop=0;
+  asking=null;past.push(u);u={...u,who,id};clearQ();render();$('#court').scrollTop=0;
 }
 const choose=i=>go(i,CH[i].cases.length===1?CH[i].cases[0]:null);
 const pick=id=>go(OF[id],id);
@@ -1494,7 +1495,7 @@ const history=()=>{const l=[];for(let e=u.log;e;e=e.prev)l.push(e);return l};   
 const change=e=>FIVE.map((k,i)=>[k,e.to[i]-Math.round(e.s[k])]);
 function back(e){
   const from=u.s.case_no;past.push(u);u={s:e.s,who:OF[e.id],id:e.id,last:e.prev?`${CH[OF[e.prev.id]].name}: ${DID[e.prev.a]}`:'',log:e.prev};
-  asking=null;note=`You’re back at case ${e.s.case_no}. Undo returns you to case ${from}.`;$('#q').value='';render();
+  asking=null;note=`You’re back at case ${e.s.case_no}. Undo returns you to case ${from}.`;clearQ();render();
 }
 // The next Harbinger: every 5th case. It wants different amounts, so this is the range of its ordinary cases.
 function harbinger(){
@@ -1502,22 +1503,30 @@ function harbinger(){
   const c=CH[HARB].cases.slice(0,7).map(id=>+J.view(s,id).text.match(/(\d+) coins/)[1]);
   return {left,at:n+left,min:Math.min(...c),max:Math.max(...c)};
 }
-function undo(){if(asking)unask();else if(past.length){u=past.pop();asking=null;note='';$('#q').value='';render()}}
+function undo(){if(asking)unask();else if(past.length){u=past.pop();asking=null;note='';clearQ();render()}}
 
 let shown=[], keys=[];
 function listHTML(ids,sprites){
   const now=new Set(J.possible(u.s).filter(x=>x.p>0).map(x=>x.id));
-  shown=[...ids].sort((a,b)=>now.has(b)-now.has(a));
-  return `<div class="list${sprites?' sp':''}">`+shown.map((id,n)=>`<button data-pick="${id}" class="${now.has(id)?'':'far'}">${sprites?`<img src="${IMG['npc'+OF[id]]}" alt="">`:n<9?`<kbd>${n+1}</kbd>`:'<i></i>'}<b>${sprites&&n<9?`<kbd>${n+1}</kbd> `:''}${esc(CASE[id].label)}</b><small>${esc(clip(J.view(u.s,id).text))}</small></button>`).join('')+'</div>';
+  shown=[...ids].sort((a,b)=>now.has(b)-now.has(a)).filter((id,n)=>n<18||now.has(id));
+  if(!sprites)keys=shown.slice(0,9).map(id=>()=>pick(id));
+  return `<div class="list${sprites?' sp':''}">`+shown.map((id,n)=>`<button data-pick="${id}" class="${now.has(id)?'':'far'}">${sprites?`<img src="${IMG['npc'+OF[id]]}" alt="">`:n<9?`<kbd>${n+1}</kbd>`:'<i></i>'}<b>${esc(CASE[id].label)}</b><small>${esc(clip(J.view(u.s,id).text,sprites))}</small></button>`).join('')+'</div>';
 }
-const clip=t=>t.length>120?t.slice(0,t.lastIndexOf(' ',117))+'…':t;
+const words=q=>q.toLowerCase().split(/\s+/).filter(Boolean), isNum=x=>/^\d+$/.test(x);
+// A searched number is what tells cases apart, so the preview starts just before it.
+function clip(t,search){
+  const w=search?words($('#q').value).filter(isNum):[], all=w.length?[...t.matchAll(/\d+/g)]:[];
+  const hit=all.find(m=>w.includes(m[0]))||all.find(m=>w.some(x=>m[0].startsWith(x)));
+  if(hit&&hit.index>24)t='…'+t.slice(t.indexOf(' ',hit.index-18)+1);
+  return t.length>120?t.slice(0,t.lastIndexOf(' ',117))+'…':t;
+}
 function found(q){
-  const w=q.toLowerCase().split(/\s+/).filter(Boolean);
+  const w=words(q), num=w.some(isNum);   // amounts are the ones at the current case number
   return J.cases.map(c=>{
-    const name=(CH[OF[c.id]].name+' '+SHORT[OF[c.id]]).toLowerCase(), lab=(c.label||'').toLowerCase(), t=c.text.toLowerCase();
-    let n=0;for(const x of w){const h=(' '+lab).includes(' '+x)?4:(' '+name).includes(' '+x)?3:(' '+t).includes(' '+x)?2:t.includes(x)||lab.includes(x)?1:0;if(!h)return null;n+=h}
+    const name=(CH[OF[c.id]].name+' '+SHORT[OF[c.id]]).toLowerCase(), lab=(c.label||'').toLowerCase(), t=J.view(u.s,c.id).text.toLowerCase(), amounts=t.match(/\d+/g)||[];
+    let n=0;for(const x of w){const h=isNum(x)?amounts.includes(x)?4:amounts.some(a=>a.startsWith(x))?1:0:(' '+lab).includes(' '+x)?4:(' '+name).includes(' '+x)?3:(' '+t).includes(' '+x)?2:t.includes(x)||lab.includes(x)?1:0;if(!h)return null;n+=h}
     return {id:c.id,n};
-  }).filter(Boolean).filter((x,_,l)=>x.n>w.length||!l.some(y=>y.n>w.length)).sort((a,b)=>b.n-a.n).map(x=>x.id).slice(0,18);
+  }).filter(Boolean).filter((x,_,l)=>x.n>w.length||!l.some(y=>y.n>w.length)).sort((a,b)=>(num&&(OF[b.id]===u.who)-(OF[a.id]===u.who))||b.n-a.n).map(x=>x.id);
 }
 function ending(){
   const l=history(), by=(k,sign)=>{const m=new Map();for(const e of l){const d=change(e).find(x=>x[0]===k)[1]*sign;if(d>0)m.set(OF[e.id],(m.get(OF[e.id])||0)+d)}return m};
@@ -1538,7 +1547,7 @@ const endText=()=>{const e=ending(), l=(t,x,s)=>x.length?`\n${t}: `+x.map(([i,n]
 function stage(){
   const q=$('#q').value.trim();shown=[];keys=[];
   if(over())return endHTML();
-  if(q){const f=found(q);return f.length?listHTML(f,true):`<h2>No case matches</h2><p class="soft" style="margin-top:8px">Try one unusual word from the text.</p>`}
+  if(q){const f=found(q);return f.length?listHTML(f,true):`<h2>No case matches</h2><p class="soft" style="margin-top:8px">Try a number or one unusual word from the text.</p>`}
   if(u.id){
     const v=view(),a=J.advise(u.s,u.id,goal),i=OF[u.id];
     const top=`<div class="case"><h2>${esc(CH[i].name)}</h2><blockquote>${esc(v.text)}</blockquote>\n<div class="who">${sprite(i,small.matches?46:92)}</div>`;
@@ -1592,7 +1601,7 @@ function render(){
 function tall(){const c=$('#court');c.className='';c.className=c.scrollHeight>c.clientHeight+1?'more':''}
 addEventListener('resize',tall);
 
-const restart=()=>{past.push(u);u=fresh();asking=null;note='';$('#q').value='';render()};
+const restart=()=>{past.push(u);u=fresh();asking=null;note='';clearQ();render()};
 // Asks once more, in a button that keeps its size so the second click can't miss.
 function twice(b,f){
   const text=b.textContent;let sure=0;
@@ -1601,7 +1610,7 @@ function twice(b,f){
 }
 
 $('#side').innerHTML=COUNT.map(([k,c,l,i])=>`<label class="c ${c}"><img src="${IMG[i]}" alt=""><input id="n-${k}" type="number" inputmode="numeric" aria-label="${l}"><span>${l}</span></label>`).join('')+'<button id="deals" aria-label="Loans and deals"></button><p id="check" role="status" hidden></p>';
-const fit=()=>{$('#q').placeholder=small.matches?'Search words':'Search any words from the case';$('#dock').innerHTML=dockHTML()};
+const fit=()=>{$('#q').placeholder=small.matches?'Search words or numbers':'Search any words or numbers from the case';$('#dock').innerHTML=dockHTML()};
 const dockSize=()=>innerHeight>740?50:innerHeight>620?42:innerHeight>480?36:30;
 const dockHTML=()=>ORDER.map(i=>`<button data-who="${i}" title="${esc(CH[i].name)}">${sprite(i,small.matches?dockSize():42)}<span>${SHORT[i]}</span>${i===HARB?'<div id="warn"></div>':''}</button>`).join('')+'<button class="b phone" data-deals>Loans and deals</button>';
 fit();small.onchange=()=>{fit();render()};
@@ -1661,7 +1670,7 @@ $('#in').onclick=async()=>{
   try{const m=/^JUSTICE([01])\.(.+)$/.exec(t);let b=Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0));if(m[1]==='1')b=await through(b,new DecompressionStream('deflate-raw'));d=readRun(JSON.parse(new TextDecoder().decode(b)))}catch(e){}
   if(!d){swap='';say('That isn’t a complete exported run, so nothing was changed.');return}
   if((u.s.case_no>1||u.last)&&swap!==t){swap=t;say(`This replaces your run at case ${u.s.case_no}. Press Import run again to go ahead.`);return}
-  swap='';({u,past,goal}=d);asking=null;note='';$('#q').value='';$('#code').value='';$('#code').hidden=true;render();book();say(`Imported. You’re at case ${u.s.case_no}.`);
+  swap='';({u,past,goal}=d);asking=null;note='';clearQ();$('#code').value='';$('#code').hidden=true;render();book();say(`Imported. You’re at case ${u.s.case_no}.`);
 };
 twice($('#new2'),()=>{$('#more').hidden=true;restart()});
 twice($('#new'),restart);
@@ -1682,10 +1691,11 @@ addEventListener('keydown',e=>{
   for(const m of['#more','#book','#deal'])if(!$(m).hidden){if(e.key==='Escape')$(m).hidden=true;return}
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!(inQ&&q.value)){e.preventDefault();undo();return}
   if(e.altKey||e.ctrlKey||e.metaKey)return;
-  if(e.key==='Escape'){if(q.value){q.value='';render()}else if(asking)unask();else if(u.who!==null&&!u.s.over)up();return}
+  if(e.key==='Escape'){if(q.value){clearQ();render()}else if(asking)unask();else if(u.who!==null&&!u.s.over)up();return}
   if(e.key==='Enter'){if(document.activeElement.closest('header button,#stage button,a'))return;e.preventDefault();if(e.repeat)return;if(shown.length)pick(shown[0]);else if(u.id&&!asking)choice(J.advise(u.s,u.id,goal).action);return}
-  if(/^[1-9]$/.test(e.key)){if(e.repeat){e.preventDefault();return}const n=e.key-1;if(shown[n]||keys[n]){e.preventDefault();shown[n]?pick(shown[n]):keys[n]()}return}
-  if(!inQ&&/^[a-z]$/i.test(e.key))q.focus();
+  // Digits pick from a character's cases and answer an open case. Anywhere else they go to the search, like letters.
+  if(!inQ&&/^\d$/.test(e.key)&&(e.repeat||keys.length)){e.preventDefault();if(!e.repeat&&keys[e.key-1])keys[e.key-1]();return}
+  if(!inQ&&/^[a-z\d]$/i.test(e.key))q.focus();
 });
 render();
 }
